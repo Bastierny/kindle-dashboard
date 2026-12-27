@@ -3,135 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uhr & Wetter</title>
+<title>Uhr &amp; Wetter</title>
 
 <style>
-html,body{
-  margin:0;
-  padding:0;
-  width:100%;
-  min-height:100%;
-  background:#FFFFFF;
-  color:#000;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #FFFFFF;
+  color: #000000;
 }
 
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  padding:35px 10px 12px;
-  box-sizing:border-box;
+body {
+  box-sizing: border-box;
+  padding: 35px 10px 12px;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-main{
-  width:100%;
-  max-width:700px;
-  margin:0 auto;
-  text-align:center;
+main {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-#clock{
-  font-size:125px;
-  font-weight:bold;
-  line-height:1.05;
-  letter-spacing:-5px;
-  white-space:nowrap;
+#clock {
+  color: #000000;
+  font-size: 125px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -5px;
+  white-space: nowrap;
 }
 
-#date{
-  margin-top:10px;
-  font-size:27px;
-  font-weight:normal;
+#date {
+  margin-top: 10px;
+  color: #444444;
+  font-size: 25px;
+  font-weight: 400;
 }
 
-.rule{
-  height:3px;
-  background:#000;
-  margin:24px auto;
-  width:92%;
+.rule {
+  width: 92%;
+  height: 2px;
+  margin: 24px auto;
+  background: #777777;
 }
 
-#current{
-  display:none;
+#current {
+  display: none;
 }
 
-#current-icon{
-  height:125px;
-  margin:4px 0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+#current-icon {
+  display: flex;
+  height: 125px;
+  margin: 4px 0;
+  align-items: center;
+  justify-content: center;
 }
 
-#current-icon svg{
-  width:125px;
-  height:115px;
+#current-icon svg {
+  width: 125px;
+  height: 115px;
 }
 
-#temperature{
-  font-size:95px;
-  font-weight:bold;
-  line-height:1.05;
+#temperature {
+  color: #000000;
+  font-size: 95px;
+  font-weight: 700;
+  line-height: 1.05;
 }
 
-#details{
-  margin-top:10px;
-  font-size:22px;
-  line-height:1.4;
+#details {
+  margin-top: 10px;
+  color: #444444;
+  font-size: 22px;
+  line-height: 1.4;
 }
 
-#forecast{
-  width:100%;
-  margin-top:25px;
-  display:table;
-  table-layout:fixed;
+#forecast {
+  display: table;
+  width: 100%;
+  margin-top: 25px;
+  table-layout: fixed;
 }
 
-.day{
-  display:table-cell;
-  width:33.3%;
-  border-left:2px solid #999;
-  padding:8px 2px;
-  vertical-align:top;
+.day {
+  display: table-cell;
+  width: 33.3%;
+  padding: 8px 2px;
+  border-left: 1px solid #BBBBBB;
+  vertical-align: top;
 }
 
-.day:first-child{
-  border-left:0;
+.day:first-child {
+  border-left: 0;
 }
 
-.day-name{
-  font-size:34px;
-  font-weight:bold;
+.day-name {
+  color: #444444;
+  font-size: 30px;
+  font-weight: 700;
 }
 
-.day-icon{
-  height:105px;
-  margin:10px 0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+.day-icon {
+  display: flex;
+  height: 105px;
+  margin: 10px 0;
+  align-items: center;
+  justify-content: center;
 }
 
-.day-icon svg{
-  width:100px;
-  height:95px;
+.day-icon svg {
+  width: 100px;
+  height: 95px;
 }
 
-.day-temp{
-  font-size:30px;
-  line-height:1.4;
-  font-weight:bold;
+.day-temp {
+  color: #444444;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
-#status{
-  margin-top:20px;
-  font-size:14px;
-  color:#444;
+#status {
+  margin-top: 24px;
+  color: #777777;
+  font-size: 12px;
+}
+
+@media (max-width: 420px) {
+  #clock {
+    font-size: 112px;
+    letter-spacing: -4px;
+  }
+
+  #date {
+    font-size: 23px;
+  }
+
+  .day-name {
+    font-size: 27px;
+  }
+
+  .day-temp {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
 
 <body>
 <main>
-
   <div id="clock">--:--</div>
   <div id="date">--</div>
 
@@ -163,12 +189,10 @@ main{
   </div>
 
   <div id="status">Wetterquelle: Cloudflare-Proxy</div>
-
 </main>
 
 <script type="text/javascript">
 (function () {
-
   function byId(id) {
     return document.getElementById(id);
   }
@@ -178,28 +202,25 @@ main{
   }
 
   var weekdays = [
-    'Sonntag','Montag','Dienstag','Mittwoch',
-    'Donnerstag','Freitag','Samstag'
+    'Sonntag', 'Montag', 'Dienstag', 'Mittwoch',
+    'Donnerstag', 'Freitag', 'Samstag'
   ];
 
-  var shortdays = [
-    'So','Mo','Di','Mi','Do','Fr','Sa'
-  ];
+  var shortdays = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
   var months = [
-    'Januar','Februar','März','April','Mai','Juni',
-    'Juli','August','September','Oktober','November','Dezember'
+    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'
   ];
 
   /* UHR UND DATUM */
-
   function updateClock() {
     var d = new Date();
 
-    byId('clock').innerHTML =
+    byId('clock').textContent =
       pad(d.getHours()) + ':' + pad(d.getMinutes());
 
-    byId('date').innerHTML =
+    byId('date').textContent =
       weekdays[d.getDay()] + ', ' +
       pad(d.getDate()) + '. ' +
       months[d.getMonth()] + ' ' +
@@ -207,7 +228,6 @@ main{
   }
 
   /* WETTERSYMBOLE – ELEGANTE VARIANTE C */
-
   var cloud =
     '<path d="M25 69 C12 69 7 59 10 47 C12 37 21 31 32 32 ' +
     'C36 15 50 8 64 13 C74 16 80 25 81 34 ' +
@@ -257,8 +277,7 @@ main{
 
   function svg(body) {
     return '<svg xmlns="http://www.w3.org/2000/svg" ' +
-      'viewBox="0 0 120 105" ' +
-      'preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      'viewBox="0 0 120 105" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<g fill="#444444" stroke="#444444" stroke-linejoin="round">' +
       body + '</g></svg>';
   }
@@ -267,11 +286,9 @@ main{
     sun: svg(sun),
     partly: svg(sun + cloud),
     cloud: svg(cloud),
-
     fog: svg(cloud +
       '<g stroke="#444444" stroke-width="5" stroke-linecap="round" fill="none">' +
       '<path d="M25 80 H95 M35 93 H85"/></g>'),
-
     drizzle: svg(cloud + drops),
     rain: svg(cloud + drops),
     heavy: svg(cloud + heavyDrops),
@@ -281,21 +298,17 @@ main{
     thunderrain: svg(cloud + bolt + drops),
     wind: svg(windLines),
     stormy: svg(cloud + windLines),
-
     night: svg(
       '<path d="M76 12 C51 17 42 43 54 62 C63 77 81 79 94 69 ' +
       'C79 98 37 91 26 65 C13 36 41 7 76 12Z"/>'
     ),
-
     haze: svg(sun +
       '<g stroke="#444444" stroke-width="5" stroke-linecap="round" fill="none">' +
       '<path d="M30 78 H95 M40 91 H90"/></g>'),
-
     rainsnow: svg(cloud + snowflake + drops)
   };
 
   /* ZUORDNUNG DER OPEN-METEO-WETTERCODES */
-
   function weatherInfo(code) {
     code = Number(code);
 
@@ -303,65 +316,40 @@ main{
     if (code === 1) return [icons.sun, 'Überwiegend sonnig'];
     if (code === 2) return [icons.partly, 'Teilweise bewölkt'];
     if (code === 3) return [icons.cloud, 'Bewölkt'];
-
-    if (code === 45 || code === 48)
-      return [icons.fog, 'Nebel'];
-
-    if (code >= 51 && code <= 55)
-      return [icons.drizzle, 'Nieselregen'];
-
-    if (code === 56 || code === 57)
-      return [icons.rain, 'Gefrierender Regen'];
-
-    if (code >= 61 && code <= 65)
-      return [icons.rain, 'Regen'];
-
-    if (code === 66 || code === 67)
-      return [icons.rainsnow, 'Gefrierender Regen'];
-
-    if (code >= 71 && code <= 77)
-      return [icons.snow, 'Schnee'];
-
-    if (code === 80 || code === 81)
-      return [icons.rain, 'Regenschauer'];
-
-    if (code === 82)
-      return [icons.heavy, 'Starke Regenschauer'];
-
-    if (code === 85 || code === 86)
-      return [icons.snowshowers, 'Schneeschauer'];
-
-    if (code === 95)
-      return [icons.thunder, 'Gewitter'];
-
-    if (code === 96 || code === 99)
-      return [icons.thunderrain, 'Gewitter mit Regen'];
+    if (code === 45 || code === 48) return [icons.fog, 'Nebel'];
+    if (code >= 51 && code <= 55) return [icons.drizzle, 'Nieselregen'];
+    if (code === 56 || code === 57) return [icons.rain, 'Gefrierender Regen'];
+    if (code >= 61 && code <= 65) return [icons.rain, 'Regen'];
+    if (code === 66 || code === 67) return [icons.rainsnow, 'Gefrierender Regen'];
+    if (code >= 71 && code <= 77) return [icons.snow, 'Schnee'];
+    if (code === 80 || code === 81) return [icons.rain, 'Regenschauer'];
+    if (code === 82) return [icons.heavy, 'Starke Regenschauer'];
+    if (code === 85 || code === 86) return [icons.snowshowers, 'Schneeschauer'];
+    if (code === 95) return [icons.thunder, 'Gewitter'];
+    if (code === 96 || code === 99) return [icons.thunderrain, 'Gewitter mit Regen'];
 
     return [icons.cloud, 'Wetter'];
   }
 
   /* WOCHENTAGE DER VORHERSAGE */
-
   function getWeekday(dateString) {
     var parts = dateString.split('-');
-
     var year = Number(parts[0]);
     var month = Number(parts[1]);
     var day = Number(parts[2]);
-
     var date = new Date(Date.UTC(year, month - 1, day));
 
     return shortdays[date.getUTCDay()];
   }
 
   /* DREI-TAGE-VORHERSAGE */
-
   function renderForecast(data) {
     var html = '';
-    var i, info, dayName;
+    var i;
+    var info;
+    var dayName;
 
     for (i = 1; i <= 3; i++) {
-
       dayName = getWeekday(data.daily.time[i]);
       info = weatherInfo(data.daily.weather_code[i]);
 
@@ -382,19 +370,17 @@ main{
   }
 
   /* WETTERDATEN VON CLOUDFLARE LADEN */
-
   function loadWeather() {
     var xhr = new XMLHttpRequest();
-
     xhr.open('GET', '/weather', true);
 
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
 
       if (xhr.status < 200 || xhr.status >= 300) {
-        byId('details').innerHTML =
+        byId('details').textContent =
           'Cloudflare antwortet nicht (HTTP ' + xhr.status + ').';
-        byId('status').innerHTML = 'Wetterabruf fehlgeschlagen.';
+        byId('status').textContent = 'Wetterabruf fehlgeschlagen.';
         return;
       }
 
@@ -402,7 +388,10 @@ main{
         var payload = JSON.parse(xhr.responseText);
 
         if (!payload.current || !payload.daily ||
-            !payload.daily.time || payload.daily.time.length < 4) {
+            !payload.daily.time || payload.daily.time.length < 4 ||
+            !payload.daily.weather_code ||
+            !payload.daily.temperature_2m_max ||
+            !payload.daily.temperature_2m_min) {
           throw new Error('Unvollständige Wetterdaten');
         }
 
@@ -410,11 +399,10 @@ main{
         var info = weatherInfo(c.weather_code);
 
         byId('current-icon').innerHTML = info[0];
-
-        byId('temperature').innerHTML =
+        byId('temperature').textContent =
           Math.round(Number(c.temperature_2m)) + '°';
 
-        byId('details').innerHTML =
+        byId('details').textContent =
           'Wind ' + Math.round(Number(c.wind_speed_10m)) +
           ' km/h · Luftfeuchte ' +
           Math.round(Number(c.relative_humidity_2m)) + '%';
@@ -422,32 +410,28 @@ main{
         renderForecast(payload);
 
         var updated = new Date();
-
-        byId('status').innerHTML =
-          'Aktualisiert: ' +
-          pad(updated.getHours()) + ':' +
-          pad(updated.getMinutes()) +
-          ' · Quelle: Cloudflare';
+        byId('status').textContent =
+          'Aktualisiert: ' + pad(updated.getHours()) + ':' +
+          pad(updated.getMinutes()) + ' · Quelle: Cloudflare';
 
       } catch (e) {
-        byId('details').innerHTML =
+        byId('details').textContent =
           'Wetterantwort konnte nicht gelesen werden.';
-        byId('status').innerHTML =
+        byId('status').textContent =
           'Fehler beim Verarbeiten der Wetterdaten.';
       }
     };
 
     xhr.onerror = function () {
-      byId('details').innerHTML =
+      byId('details').textContent =
         'Verbindung zu Cloudflare fehlgeschlagen.';
-      byId('status').innerHTML =
-        'Bitte Internetverbindung prüfen.';
+      byId('status').textContent = 'Bitte Internetverbindung prüfen.';
     };
 
     xhr.ontimeout = function () {
-      byId('details').innerHTML =
+      byId('details').textContent =
         'Cloudflare antwortet zu langsam.';
-      byId('status').innerHTML = 'Wetterabruf abgebrochen.';
+      byId('status').textContent = 'Wetterabruf abgebrochen.';
     };
 
     xhr.timeout = 20000;
@@ -455,15 +439,12 @@ main{
   }
 
   /* START UND AKTUALISIERUNG */
-
   updateClock();
   window.setInterval(updateClock, 1000);
 
   loadWeather();
   window.setInterval(loadWeather, 900000);
-
 }());
 </script>
-
 </body>
 </html>
