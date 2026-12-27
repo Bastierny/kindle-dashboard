@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Walldorf – Uhr & Wetter</title>
+<title>Uhr & Wetter</title>
 
 <style>
 html,body{
@@ -48,14 +49,8 @@ main{
   width:90%;
 }
 
-#place{
-  font-size:24px;
-  font-weight:bold;
-}
-
 #current{
-  margin:10px 0 0;
-  font-size:27px;
+  display:none;
 }
 
 #current-icon{
@@ -128,7 +123,6 @@ main{
 
   <div class="rule"></div>
 
-  <div id="place">Walldorf</div>
   <div id="current">Wetter wird geladen</div>
   <div id="current-icon">–</div>
   <div id="temperature">--°</div>
@@ -261,7 +255,6 @@ main{
       if (xhr.readyState !== 4) return;
 
       if (xhr.status < 200 || xhr.status >= 300) {
-        byId('current').innerHTML = 'Wetter nicht erreichbar';
         byId('details').innerHTML =
           'Cloudflare antwortet nicht (HTTP ' + xhr.status + ').';
         byId('status').innerHTML = 'Wetterabruf fehlgeschlagen.';
@@ -279,7 +272,6 @@ main{
         var c = payload.current;
         var info = weatherInfo(c.weather_code);
 
-        byId('current').innerHTML = info[1];
         byId('current-icon').innerHTML = info[0];
 
         byId('temperature').innerHTML =
@@ -301,7 +293,6 @@ main{
           ' · Quelle: Cloudflare';
 
       } catch (e) {
-        byId('current').innerHTML = 'Wetterdaten fehlerhaft';
         byId('details').innerHTML =
           'Wetterantwort konnte nicht gelesen werden.';
         byId('status').innerHTML =
@@ -310,7 +301,6 @@ main{
     };
 
     xhr.onerror = function () {
-      byId('current').innerHTML = 'Wetter nicht erreichbar';
       byId('details').innerHTML =
         'Verbindung zu Cloudflare fehlgeschlagen.';
       byId('status').innerHTML =
@@ -318,7 +308,6 @@ main{
     };
 
     xhr.ontimeout = function () {
-      byId('current').innerHTML = 'Wetter-Zeitüberschreitung';
       byId('details').innerHTML =
         'Cloudflare antwortet zu langsam.';
       byId('status').innerHTML = 'Wetterabruf abgebrochen.';
@@ -339,3 +328,4 @@ main{
 
 </body>
 </html>
+```
