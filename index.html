@@ -39,7 +39,6 @@ main{
 #date{
   margin-top:10px;
   font-size:27px;
-  font-weight:normal;
 }
 
 .rule{
@@ -54,9 +53,16 @@ main{
 }
 
 #current-icon{
-  font-size:125px;
-  line-height:1.1;
+  height:125px;
   margin:4px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#current-icon svg{
+  width:125px;
+  height:115px;
 }
 
 #temperature{
@@ -96,9 +102,16 @@ main{
 }
 
 .day-icon{
-  font-size:100px;
-  line-height:1.1;
-  margin:12px 0;
+  height:105px;
+  margin:10px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.day-icon svg{
+  width:100px;
+  height:95px;
 }
 
 .day-temp{
@@ -177,36 +190,132 @@ main{
     'Juli','August','September','Oktober','November','Dezember'
   ];
 
-  function updateClock() {
-    var d = new Date();
+  /* KRÄFTIGE WETTERPIKTOGRAMME – VARIANTE C */
 
-    byId('clock').innerHTML =
-      pad(d.getHours()) + ':' + pad(d.getMinutes());
+  var cloud =
+    '<path d="M25 69 C12 69 7 59 10 47 C12 37 21 31 32 32 ' +
+    'C36 15 50 8 64 13 C74 16 80 25 81 34 ' +
+    'C98 31 110 43 109 57 C108 65 101 70 91 70 Z"/>';
 
-    byId('date').innerHTML =
-      weekdays[d.getDay()] + ', ' +
-      pad(d.getDate()) + '. ' +
-      months[d.getMonth()] + ' ' +
-      d.getFullYear();
+  var sun =
+    '<circle cx="60" cy="43" r="20"/>' +
+    '<g stroke="#000" stroke-width="8" stroke-linecap="round">' +
+    '<path d="M60 7 V15 M60 71 V79 M24 43 H32 M88 43 H96 ' +
+    'M35 18 L41 24 M79 62 L85 68 M85 18 L79 24 M41 62 L35 68"/>' +
+    '</g>';
+
+  var drops =
+    '<path d="M37 76 C37 68 45 58 45 58 C45 58 53 68 53 76 ' +
+    'C53 82 49 86 45 86 C40 86 37 82 37 76Z"/>' +
+    '<path d="M65 82 C65 74 73 64 73 64 C73 64 81 74 81 82 ' +
+    'C81 88 77 92 73 92 C68 92 65 88 65 82Z"/>';
+
+  var heavyDrops =
+    '<path d="M20 75 C20 67 28 57 28 57 C28 57 36 67 36 75 C36 81 32 85 28 85Z"/>' +
+    '<path d="M43 83 C43 75 51 65 51 65 C51 65 59 75 59 83 C59 89 55 93 51 93Z"/>' +
+    '<path d="M67 75 C67 67 75 57 75 57 C75 57 83 67 83 75 C83 81 79 85 75 85Z"/>' +
+    '<path d="M88 83 C88 75 96 65 96 65 C96 65 104 75 104 83 C104 89 100 93 96 93Z"/>';
+
+  var snowflake =
+    '<g stroke="#000" stroke-width="5" stroke-linecap="round" fill="none">' +
+    '<path d="M60 57 V91 M45 66 L75 83 M75 66 L45 83"/>' +
+    '<path d="M60 57 L54 64 M60 57 L66 64 M60 91 L54 84 M60 91 L66 84"/>' +
+    '<path d="M45 66 L46 75 M45 66 L54 68 M75 66 L74 75 M75 66 L66 68"/>' +
+    '</g>';
+
+  var smallSnow =
+    '<g stroke="#000" stroke-width="3.5" stroke-linecap="round" fill="none">' +
+    '<path d="M35 69 V87 M27 74 L43 82 M43 74 L27 82"/>' +
+    '<path d="M82 69 V87 M74 74 L90 82 M90 74 L74 82"/>' +
+    '</g>';
+
+  var bolt =
+    '<path d="M58 48 L43 75 H59 L51 98 L82 64 H64 L75 48 Z"/>';
+
+  var windLines =
+    '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
+    '<path d="M12 43 H83 C101 43 101 23 87 23 C80 23 77 29 77 32"/>' +
+    '<path d="M12 58 H102"/>' +
+    '<path d="M12 74 H77 C94 74 94 91 81 91 C75 91 72 87 72 84"/>' +
+    '</g>';
+
+  function svg(body) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" ' +
+      'viewBox="0 0 120 105" ' +
+      'preserveAspectRatio="xMidYMid meet">' +
+      '<g fill="#000">' + body + '</g></svg>';
   }
+
+  var icons = {};
+
+  icons.sun = svg(sun);
+  icons.partly = svg(sun + cloud);
+  icons.cloud = svg(cloud);
+  icons.fog = svg(cloud +
+    '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
+    '<path d="M25 80 H95 M35 93 H85"/></g>');
+  icons.drizzle = svg(cloud + drops);
+  icons.rain = svg(cloud + drops);
+  icons.heavy = svg(cloud + heavyDrops);
+  icons.snow = svg(cloud + snowflake);
+  icons.snowshowers = svg(cloud + smallSnow);
+  icons.thunder = svg(cloud + bolt);
+  icons.thunderrain = svg(cloud + bolt + drops);
+  icons.wind = svg(windLines);
+  icons.stormy = svg(cloud + windLines);
+  icons.night = svg(
+    '<path d="M76 12 C51 17 42 43 54 62 C63 77 81 79 94 69 ' +
+    'C79 98 37 91 26 65 C13 36 41 7 76 12Z"/>');
+  icons.haze = svg(sun +
+    '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
+    '<path d="M30 78 H95 M40 91 H90"/></g>');
+  icons.rainsnow = svg(cloud + snowflake + drops);
 
   function weatherInfo(code) {
     code = Number(code);
 
-    if (code === 0) return ['☀','Sonnig'];
-    if (code === 1) return ['☀','Überwiegend sonnig'];
-    if (code === 2) return ['☁','Teilweise bewölkt'];
-    if (code === 3) return ['☁','Bewölkt'];
-    if (code === 45 || code === 48) return ['≋','Neblig'];
+    if (code === 0) return [icons.sun, 'Sonnig'];
+    if (code === 1) return [icons.sun, 'Überwiegend sonnig'];
+    if (code === 2) return [icons.partly, 'Teilweise bewölkt'];
+    if (code === 3) return [icons.cloud, 'Bewölkt'];
 
-    if (code >= 51 && code <= 57) return ['☂','Nieselregen'];
-    if (code >= 61 && code <= 67) return ['☂','Regen'];
-    if (code >= 71 && code <= 77) return ['❄','Schnee'];
-    if (code >= 80 && code <= 82) return ['☂','Regenschauer'];
-    if (code === 85 || code === 86) return ['❄','Schneeschauer'];
-    if (code >= 95) return ['⚡','Gewitter'];
+    if (code === 45 || code === 48)
+      return [icons.fog, 'Nebel'];
 
-    return ['–','Wetter'];
+    if (code >= 51 && code <= 55)
+      return [icons.drizzle, 'Nieselregen'];
+
+    if (code === 56 || code === 57)
+      return [icons.rain, 'Gefrierender Regen'];
+
+    if (code >= 61 && code <= 65)
+      return [icons.rain, 'Regen'];
+
+    if (code === 66 || code === 67)
+      return [icons.rainsnow, 'Gefrierender Regen'];
+
+    if (code >= 71 && code <= 77)
+      return [icons.snow, 'Schnee'];
+
+    if (code === 77)
+      return [icons.snow, 'Schneegriesel'];
+
+    if (code === 80 || code === 81)
+      return [icons.rain, 'Regenschauer'];
+
+    if (code === 82)
+      return [icons.heavy, 'Starke Regenschauer'];
+
+    if (code === 85 || code === 86)
+      return [icons.snowshowers, 'Schneeschauer'];
+
+    if (code === 95)
+      return [icons.thunder, 'Gewitter'];
+
+    if (code === 96 || code === 99)
+      return [icons.thunderrain, 'Gewitter mit Regen'];
+
+    return [icons.cloud, 'Wetter'];
   }
 
   function getWeekday(dateString) {
