@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="de">
 <head>
@@ -55,8 +54,14 @@ main{
 }
 
 #current{
-  margin:10px 0 4px;
+  margin:10px 0 0;
   font-size:27px;
+}
+
+#current-icon{
+  font-size:90px;
+  line-height:1.15;
+  margin:2px 0;
 }
 
 #temperature{
@@ -125,6 +130,7 @@ main{
 
   <div id="place">Walldorf</div>
   <div id="current">Wetter wird geladen</div>
+  <div id="current-icon">–</div>
   <div id="temperature">--°</div>
   <div id="details">Bitte warten …</div>
 
@@ -274,6 +280,7 @@ main{
         var info = weatherInfo(c.weather_code);
 
         byId('current').innerHTML = info[1];
+        byId('current-icon').innerHTML = info[0];
 
         byId('temperature').innerHTML =
           Math.round(Number(c.temperature_2m)) + '°';
