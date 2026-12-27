@@ -190,7 +190,22 @@ main{
     'Juli','August','September','Oktober','November','Dezember'
   ];
 
-  /* KRÄFTIGE WETTERPIKTOGRAMME – VARIANTE C */
+  /* UHR UND DATUM */
+
+  function updateClock() {
+    var d = new Date();
+
+    byId('clock').innerHTML =
+      pad(d.getHours()) + ':' + pad(d.getMinutes());
+
+    byId('date').innerHTML =
+      weekdays[d.getDay()] + ', ' +
+      pad(d.getDate()) + '. ' +
+      months[d.getMonth()] + ' ' +
+      d.getFullYear();
+  }
+
+  /* KRÄFTIGE SVG-WETTERSYMBOLE – VARIANTE C */
 
   var cloud =
     '<path d="M25 69 C12 69 7 59 10 47 C12 37 21 31 32 32 ' +
@@ -199,7 +214,7 @@ main{
 
   var sun =
     '<circle cx="60" cy="43" r="20"/>' +
-    '<g stroke="#000" stroke-width="8" stroke-linecap="round">' +
+    '<g stroke="#000" stroke-width="8" stroke-linecap="round" fill="none">' +
     '<path d="M60 7 V15 M60 71 V79 M24 43 H32 M88 43 H96 ' +
     'M35 18 L41 24 M79 62 L85 68 M85 18 L79 24 M41 62 L35 68"/>' +
     '</g>';
@@ -240,36 +255,43 @@ main{
     '</g>';
 
   function svg(body) {
-    return '<svg xmlns="http://www.w3.org/2000/svg" ' +
-      'viewBox="0 0 120 105" ' +
-      'preserveAspectRatio="xMidYMid meet">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 105" ' +
+      'preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<g fill="#000">' + body + '</g></svg>';
   }
 
-  var icons = {};
+  var icons = {
+    sun: svg(sun),
+    partly: svg(sun + cloud),
+    cloud: svg(cloud),
 
-  icons.sun = svg(sun);
-  icons.partly = svg(sun + cloud);
-  icons.cloud = svg(cloud);
-  icons.fog = svg(cloud +
-    '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
-    '<path d="M25 80 H95 M35 93 H85"/></g>');
-  icons.drizzle = svg(cloud + drops);
-  icons.rain = svg(cloud + drops);
-  icons.heavy = svg(cloud + heavyDrops);
-  icons.snow = svg(cloud + snowflake);
-  icons.snowshowers = svg(cloud + smallSnow);
-  icons.thunder = svg(cloud + bolt);
-  icons.thunderrain = svg(cloud + bolt + drops);
-  icons.wind = svg(windLines);
-  icons.stormy = svg(cloud + windLines);
-  icons.night = svg(
-    '<path d="M76 12 C51 17 42 43 54 62 C63 77 81 79 94 69 ' +
-    'C79 98 37 91 26 65 C13 36 41 7 76 12Z"/>');
-  icons.haze = svg(sun +
-    '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
-    '<path d="M30 78 H95 M40 91 H90"/></g>');
-  icons.rainsnow = svg(cloud + snowflake + drops);
+    fog: svg(cloud +
+      '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
+      '<path d="M25 80 H95 M35 93 H85"/></g>'),
+
+    drizzle: svg(cloud + drops),
+    rain: svg(cloud + drops),
+    heavy: svg(cloud + heavyDrops),
+    snow: svg(cloud + snowflake),
+    snowshowers: svg(cloud + smallSnow),
+    thunder: svg(cloud + bolt),
+    thunderrain: svg(cloud + bolt + drops),
+    wind: svg(windLines),
+    stormy: svg(cloud + windLines),
+
+    night: svg(
+      '<path d="M76 12 C51 17 42 43 54 62 C63 77 81 79 94 69 ' +
+      'C79 98 37 91 26 65 C13 36 41 7 76 12Z"/>'
+    ),
+
+    haze: svg(sun +
+      '<g stroke="#000" stroke-width="7" stroke-linecap="round" fill="none">' +
+      '<path d="M30 78 H95 M40 91 H90"/></g>'),
+
+    rainsnow: svg(cloud + snowflake + drops)
+  };
+
+  /* ZUORDNUNG DER OPEN-METEO-WETTERCODES */
 
   function weatherInfo(code) {
     code = Number(code);
@@ -297,9 +319,6 @@ main{
     if (code >= 71 && code <= 77)
       return [icons.snow, 'Schnee'];
 
-    if (code === 77)
-      return [icons.snow, 'Schneegriesel'];
-
     if (code === 80 || code === 81)
       return [icons.rain, 'Regenschauer'];
 
@@ -318,6 +337,8 @@ main{
     return [icons.cloud, 'Wetter'];
   }
 
+  /* WOCHENTAGE DER VORHERSAGE */
+
   function getWeekday(dateString) {
     var parts = dateString.split('-');
 
@@ -329,6 +350,8 @@ main{
 
     return shortdays[date.getUTCDay()];
   }
+
+  /* DREI-TAGE-VORHERSAGE */
 
   function renderForecast(data) {
     var html = '';
@@ -354,6 +377,8 @@ main{
 
     byId('forecast').innerHTML = html;
   }
+
+  /* WETTERDATEN VON CLOUDFLARE LADEN */
 
   function loadWeather() {
     var xhr = new XMLHttpRequest();
@@ -425,6 +450,8 @@ main{
     xhr.timeout = 20000;
     xhr.send(null);
   }
+
+  /* START UND AKTUALISIERUNG */
 
   updateClock();
   window.setInterval(updateClock, 1000);
