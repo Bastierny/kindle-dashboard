@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="de">
 <head>
@@ -206,17 +205,30 @@ main{
     return ['–','Wetter'];
   }
 
+  function getWeekday(dateString) {
+    var parts = dateString.split('-');
+
+    var year = Number(parts[0]);
+    var month = Number(parts[1]);
+    var day = Number(parts[2]);
+
+    var date = new Date(Date.UTC(year, month - 1, day));
+
+    return shortdays[date.getUTCDay()];
+  }
+
   function renderForecast(data) {
     var html = '';
-    var i, date, info;
+    var i, info, dayName;
 
     for (i = 1; i <= 3; i++) {
-      date = new Date(data.daily.time[i] + 'T12:00:00');
+
+      dayName = getWeekday(data.daily.time[i]);
       info = weatherInfo(data.daily.weather_code[i]);
 
       html +=
         '<div class="day">' +
-          '<div class="day-name">' + shortdays[date.getDay()] + '</div>' +
+          '<div class="day-name">' + dayName + '</div>' +
           '<div class="day-icon">' + info[0] + '</div>' +
           '<div class="day-temp">' +
             Math.round(Number(data.daily.temperature_2m_max[i])) +
