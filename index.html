@@ -1,138 +1,318 @@
+
 <!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Walldorf – Uhr & Wetter</title>
+
 <style>
-html,body{margin:0;padding:0;width:100%;min-height:100%;background:#fff;color:#000}
-body{font-family:Arial,Helvetica,sans-serif;padding:48px 12px 16px;box-sizing:border-box}
-main{width:100%;max-width:700px;margin:0 auto;text-align:center}
-#battery{position:absolute;top:10px;right:12px;font-size:15px;font-weight:bold}
-#clock{font-size:100px;font-weight:bold;line-height:1.05;letter-spacing:-4px;white-space:nowrap}
-#date{margin-top:8px;font-size:23px}
-.rule{height:2px;background:#000;margin:22px auto;width:90%}
-#place{font-size:24px;font-weight:bold}
-#current{margin:10px 0 4px;font-size:27px}
-#temperature{font-size:76px;font-weight:bold;line-height:1.1}
-#details{margin-top:6px;font-size:18px;line-height:1.4}
-#forecast{width:100%;margin-top:22px;display:table;table-layout:fixed}
-.day{display:table-cell;width:33.3%;border-left:1px solid #999;padding:5px 2px}
-.day:first-child{border-left:0}
-.day-name{font-size:18px;font-weight:bold}
-.day-icon{font-size:27px;margin:7px 0}
-.day-temp{font-size:17px;line-height:1.4}
-#status{margin-top:18px;font-size:13px;color:#444}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  background:#fff;
+  color:#000;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  padding:48px 12px 16px;
+  box-sizing:border-box;
+}
+
+main{
+  width:100%;
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+}
+
+#clock{
+  font-size:100px;
+  font-weight:bold;
+  line-height:1.05;
+  letter-spacing:-4px;
+  white-space:nowrap;
+}
+
+#date{
+  margin-top:8px;
+  font-size:23px;
+}
+
+.rule{
+  height:2px;
+  background:#000;
+  margin:22px auto;
+  width:90%;
+}
+
+#place{
+  font-size:24px;
+  font-weight:bold;
+}
+
+#current{
+  margin:10px 0 4px;
+  font-size:27px;
+}
+
+#temperature{
+  font-size:76px;
+  font-weight:bold;
+  line-height:1.1;
+}
+
+#details{
+  margin-top:6px;
+  font-size:18px;
+  line-height:1.4;
+}
+
+#forecast{
+  width:100%;
+  margin-top:22px;
+  display:table;
+  table-layout:fixed;
+}
+
+.day{
+  display:table-cell;
+  width:33.3%;
+  border-left:1px solid #999;
+  padding:5px 2px;
+}
+
+.day:first-child{
+  border-left:0;
+}
+
+.day-name{
+  font-size:18px;
+  font-weight:bold;
+}
+
+.day-icon{
+  font-size:27px;
+  margin:7px 0;
+}
+
+.day-temp{
+  font-size:17px;
+  line-height:1.4;
+}
+
+#status{
+  margin-top:18px;
+  font-size:13px;
+  color:#444;
+}
 </style>
 </head>
+
 <body>
-<div id="battery">Akku <span id="battery-value">n/v</span></div>
 <main>
-<div id="clock">--:--</div>
-<div id="date">--</div>
-<div class="rule"></div>
-<div id="place">Walldorf</div>
-<div id="current">Wetter wird geladen</div>
-<div id="temperature">--°</div>
-<div id="details">Bitte warten …</div>
-<div class="rule"></div>
-<div id="forecast">
- <div class="day"><div class="day-name">Vorhersage</div><div class="day-icon">…</div><div class="day-temp">lädt</div></div>
- <div class="day"><div class="day-name">Vorhersage</div><div class="day-icon">…</div><div class="day-temp">lädt</div></div>
- <div class="day"><div class="day-name">Vorhersage</div><div class="day-icon">…</div><div class="day-temp">lädt</div></div>
-</div>
-<div id="status">Wetterquelle: Open-Meteo</div>
+
+  <div id="clock">--:--</div>
+  <div id="date">--</div>
+
+  <div class="rule"></div>
+
+  <div id="place">Walldorf</div>
+  <div id="current">Wetter wird geladen</div>
+  <div id="temperature">--°</div>
+  <div id="details">Bitte warten …</div>
+
+  <div class="rule"></div>
+
+  <div id="forecast">
+    <div class="day">
+      <div class="day-name">Vorhersage</div>
+      <div class="day-icon">…</div>
+      <div class="day-temp">lädt</div>
+    </div>
+    <div class="day">
+      <div class="day-name">Vorhersage</div>
+      <div class="day-icon">…</div>
+      <div class="day-temp">lädt</div>
+    </div>
+    <div class="day">
+      <div class="day-name">Vorhersage</div>
+      <div class="day-icon">…</div>
+      <div class="day-temp">lädt</div>
+    </div>
+  </div>
+
+  <div id="status">Wetterquelle: Cloudflare-Proxy</div>
+
 </main>
+
 <script type="text/javascript">
-/* ES5 fuer den aelteren Kindle-Browser. */
 (function () {
-  function byId(id) { return document.getElementById(id); }
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  var weekdays = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-  var shortdays = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-  var months = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  var weekdays = [
+    'Sonntag','Montag','Dienstag','Mittwoch',
+    'Donnerstag','Freitag','Samstag'
+  ];
+
+  var shortdays = [
+    'So','Mo','Di','Mi','Do','Fr','Sa'
+  ];
+
+  var months = [
+    'Januar','Februar','März','April','Mai','Juni',
+    'Juli','August','September','Oktober','November','Dezember'
+  ];
+
   function updateClock() {
     var d = new Date();
-    byId('clock').innerHTML = pad(d.getHours()) + ':' + pad(d.getMinutes());
-    byId('date').innerHTML = weekdays[d.getDay()] + ', ' + pad(d.getDate()) + '. ' + months[d.getMonth()] + ' ' + d.getFullYear();
+
+    byId('clock').innerHTML =
+      pad(d.getHours()) + ':' + pad(d.getMinutes());
+
+    byId('date').innerHTML =
+      weekdays[d.getDay()] + ', ' +
+      pad(d.getDate()) + '. ' +
+      months[d.getMonth()] + ' ' +
+      d.getFullYear();
   }
+
   function weatherInfo(code) {
     code = Number(code);
+
     if (code === 0) return ['☀','Sonnig'];
     if (code === 1) return ['☀','Überwiegend sonnig'];
     if (code === 2) return ['☁','Teilweise bewölkt'];
     if (code === 3) return ['☁','Bewölkt'];
     if (code === 45 || code === 48) return ['≋','Neblig'];
-    if (code === 51 || code === 53 || code === 55 || code === 56 || code === 57) return ['☂','Nieselregen'];
-    if (code === 61 || code === 63 || code === 65 || code === 66 || code === 67) return ['☂','Regen'];
-    if (code === 71 || code === 73 || code === 75 || code === 77) return ['❄','Schnee'];
-    if (code === 80 || code === 81 || code === 82) return ['☂','Regenschauer'];
+
+    if (code >= 51 && code <= 57) return ['☂','Nieselregen'];
+    if (code >= 61 && code <= 67) return ['☂','Regen'];
+    if (code >= 71 && code <= 77) return ['❄','Schnee'];
+    if (code >= 80 && code <= 82) return ['☂','Regenschauer'];
     if (code === 85 || code === 86) return ['❄','Schneeschauer'];
-    if (code === 95 || code === 96 || code === 99) return ['⚡','Gewitter'];
+    if (code >= 95) return ['⚡','Gewitter'];
+
     return ['–','Wetter'];
   }
+
   function renderForecast(data) {
-    var html = '', i, date, info;
+    var html = '';
+    var i, date, info;
+
     for (i = 1; i <= 3; i++) {
       date = new Date(data.daily.time[i] + 'T12:00:00');
       info = weatherInfo(data.daily.weather_code[i]);
-      html += '<div class="day"><div class="day-name">' + shortdays[date.getDay()] + '</div><div class="day-icon">' + info[0] + '</div><div class="day-temp">' + Math.round(data.daily.temperature_2m_max[i]) + '° / ' + Math.round(data.daily.temperature_2m_min[i]) + '°</div></div>';
+
+      html +=
+        '<div class="day">' +
+          '<div class="day-name">' + shortdays[date.getDay()] + '</div>' +
+          '<div class="day-icon">' + info[0] + '</div>' +
+          '<div class="day-temp">' +
+            Math.round(Number(data.daily.temperature_2m_max[i])) +
+            '° / ' +
+            Math.round(Number(data.daily.temperature_2m_min[i])) +
+            '°' +
+          '</div>' +
+        '</div>';
     }
+
     byId('forecast').innerHTML = html;
   }
+
   function loadWeather() {
     var xhr = new XMLHttpRequest();
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=49.3064&longitude=8.6420&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=4';
-    xhr.open('GET', url, true);
+
+    xhr.open('GET', '/weather', true);
+
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
+
       if (xhr.status < 200 || xhr.status >= 300) {
         byId('current').innerHTML = 'Wetter nicht erreichbar';
-        byId('details').innerHTML = 'Wetterdienst antwortet nicht (HTTP ' + xhr.status + ').';
+        byId('details').innerHTML =
+          'Cloudflare antwortet nicht (HTTP ' + xhr.status + ').';
         byId('status').innerHTML = 'Wetterabruf fehlgeschlagen.';
         return;
       }
+
       try {
         var payload = JSON.parse(xhr.responseText);
-        if (!payload.current || !payload.daily || !payload.daily.time || payload.daily.time.length < 4) throw new Error('Unvollständige Wetterdaten');
-        var c = payload.current, info = weatherInfo(c.weather_code);
+
+        if (!payload.current || !payload.daily ||
+            !payload.daily.time || payload.daily.time.length < 4) {
+          throw new Error('Unvollständige Wetterdaten');
+        }
+
+        var c = payload.current;
+        var info = weatherInfo(c.weather_code);
+
         byId('current').innerHTML = info[1];
-        byId('temperature').innerHTML = Math.round(Number(c.temperature_2m)) + '°';
-        byId('details').innerHTML = 'Wind ' + Math.round(Number(c.wind_speed_10m)) + ' km/h · Luftfeuchte ' + Math.round(Number(c.relative_humidity_2m)) + '%';
+
+        byId('temperature').innerHTML =
+          Math.round(Number(c.temperature_2m)) + '°';
+
+        byId('details').innerHTML =
+          'Wind ' + Math.round(Number(c.wind_speed_10m)) +
+          ' km/h · Luftfeuchte ' +
+          Math.round(Number(c.relative_humidity_2m)) + '%';
+
         renderForecast(payload);
+
         var updated = new Date();
-        byId('status').innerHTML = 'Aktualisiert: ' + pad(updated.getHours()) + ':' + pad(updated.getMinutes()) + ' · Quelle: Open-Meteo';
+
+        byId('status').innerHTML =
+          'Aktualisiert: ' +
+          pad(updated.getHours()) + ':' +
+          pad(updated.getMinutes()) +
+          ' · Quelle: Cloudflare';
+
       } catch (e) {
         byId('current').innerHTML = 'Wetterdaten fehlerhaft';
-        byId('details').innerHTML = 'Wetterantwort konnte nicht gelesen werden.';
-        byId('status').innerHTML = 'Fehler beim Verarbeiten der Wetterdaten.';
+        byId('details').innerHTML =
+          'Wetterantwort konnte nicht gelesen werden.';
+        byId('status').innerHTML =
+          'Fehler beim Verarbeiten der Wetterdaten.';
       }
     };
+
     xhr.onerror = function () {
       byId('current').innerHTML = 'Wetter nicht erreichbar';
-      byId('details').innerHTML = 'Verbindung zum Wetterdienst fehlgeschlagen.';
-      byId('status').innerHTML = 'Bitte Internetverbindung prüfen.';
+      byId('details').innerHTML =
+        'Verbindung zu Cloudflare fehlgeschlagen.';
+      byId('status').innerHTML =
+        'Bitte Internetverbindung prüfen.';
     };
+
     xhr.ontimeout = function () {
       byId('current').innerHTML = 'Wetter-Zeitüberschreitung';
-      byId('details').innerHTML = 'Der Wetterdienst antwortet zu langsam.';
+      byId('details').innerHTML =
+        'Cloudflare antwortet zu langsam.';
       byId('status').innerHTML = 'Wetterabruf abgebrochen.';
     };
+
     xhr.timeout = 20000;
     xhr.send(null);
   }
+
   updateClock();
   window.setInterval(updateClock, 1000);
+
   loadWeather();
   window.setInterval(loadWeather, 900000);
-  if (navigator.getBattery) {
-    navigator.getBattery().then(function (battery) {
-      function showBattery() { byId('battery-value').innerHTML = Math.round(battery.level * 100) + '%'; }
-      showBattery();
-      battery.addEventListener('levelchange', showBattery);
-    }, function () {});
-  }
+
 }());
 </script>
+
 </body>
 </html>
