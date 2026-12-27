@@ -1,306 +1,225 @@
-
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TEST – Uhr & Wetter</title>
-
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: #fff;
-    color: #000;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  body {
-    padding: 12px 10px;
-  }
-
-  .top {
-    text-align: center;
-    border-bottom: 2px solid #000;
-    padding: 8px 0 16px;
-  }
-
-  .time {
-    font-size: 78px;
-    line-height: 1.05;
-    font-weight: bold;
-    letter-spacing: -2px;
-  }
-
-  .date {
-    font-size: 25px;
-    margin-top: 8px;
-  }
-
-  .weather {
-    text-align: center;
-    padding: 16px 0 14px;
-    border-bottom: 2px solid #000;
-  }
-
-  .city {
-    font-size: 24px;
-    font-weight: bold;
-  }
-
-  .current {
-    margin: 8px 0 2px;
-    font-size: 68px;
-    line-height: 1.05;
-    font-weight: bold;
-  }
-
-  .condition {
-    font-size: 24px;
-    margin-top: 4px;
-  }
-
-  .forecast-title {
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    margin: 16px 0 10px;
-  }
-
-  .days {
-    display: table;
-    width: 100%;
-    table-layout: fixed;
-  }
-
-  .day {
-    display: table-cell;
-    text-align: center;
-    vertical-align: top;
-    border-right: 1px solid #777;
-    padding: 4px 2px;
-  }
-
-  .day:last-child {
-    border-right: 0;
-  }
-
-  .dayname {
-    font-size: 21px;
-    font-weight: bold;
-  }
-
-  .symbol {
-    font-size: 34px;
-    margin: 8px 0;
-  }
-
-  .temps {
-    font-size: 20px;
-    line-height: 1.5;
-  }
-
-  .muted {
-    color: #444;
-  }
-
-  .status {
-    text-align: center;
-    font-size: 15px;
-    margin-top: 16px;
-    color: #444;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Walldorf – Uhr & Wetter</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #fff; color: #000; }
+    body { font-family: Arial, Helvetica, sans-serif; padding: 54px 18px 22px; }
+    main { width: 100%; max-width: 760px; margin: 0 auto; text-align: center; }
+    #battery { position: absolute; top: 14px; right: 18px; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #battery-label { font-weight: 400; }
+    #clock { font-size: clamp(76px, 22vw, 170px); font-weight: 700; line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #date { margin-top: 12px; font-size: clamp(19px, 5vw, 34px); }
+    .rule { height: 2px; background: #000; margin: 28px auto; width: 90%; }
+    #place { font-size: clamp(19px, 5vw, 30px); font-weight: 700; }
+    #current { margin: 14px 0 6px; font-size: clamp(24px, 7vw, 48px); }
+    #temperature { font-size: clamp(54px, 16vw, 112px); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    #details { margin-top: 8px; font-size: clamp(16px, 4vw, 24px); line-height: 1.5; }
+    #forecast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 30px; }
+    .day { min-width: 0; border-left: 1px solid #999; padding: 6px 1px; }
+    .day:first-child { border-left: 0; }
+    .day-name { font-size: clamp(12px, 3.2vw, 19px); font-weight: 700; }
+    .day-icon { font-size: clamp(20px, 5.2vw, 34px); margin: 7px 0; }
+    .day-temp { font-size: clamp(12px, 3.2vw, 19px); line-height: 1.5; font-variant-numeric: tabular-nums; }
+    #status { margin-top: 22px; font-size: 13px; color: #444; }
+    @media (max-width: 360px) { body { padding: 48px 8px 14px; } #battery { top: 10px; right: 10px; font-size: 14px; } .rule { margin: 20px auto; } #forecast { gap: 0; } }
+  </style>
 </head>
-
 <body>
+  <div id="battery" aria-label="Akkustand"><span id="battery-label">Akku</span> <span id="battery-value">--%</span></div>
+  <main>
+    <div id="clock" aria-label="Uhrzeit">--:--</div>
+    <div id="date">--</div>
+    <div class="rule"></div>
+    <div id="place">Walldorf</div>
+    <div id="current">Wetter</div>
+    <div id="temperature">--°</div>
+    <div id="details">Wetterdaten werden geladen …</div>
+    <div class="rule"></div>
+    <section id="forecast" aria-label="Wettervorhersage für die nächsten drei Tage"><div class="day-name">Vorhersage wird geladen …</div></section>
+    <div id="status">Aktualisierung alle 15 Minuten · Quelle: MET Norway</div>
+  </main>
+  <script>
+    'use strict';
 
-  <div class="top">
-    <div class="time" id="clock">--:--</div>
-    <div class="date" id="date">Lade Datum …</div>
-  </div>
+    // Fester Standort Walldorf (Baden-Württemberg); keine Standortabfrage.
+    const LOCATION = Object.freeze({ lat: 49.3064, lon: 8.6420 });
+    const API = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+    const $ = (id) => document.getElementById(id);
 
-  <div class="weather">
-    <div class="city">Wetter in Walldorf</div>
-    <div class="current" id="temperature">--°</div>
-    <div class="condition" id="condition">
-      Wetter wird geladen …
-    </div>
-  </div>
+    // Akkuanzeige: nutzt die Browser-Battery-API, sofern das Gerät sie freigibt.
+    function showBattery(battery) {
+      const percent = Math.round(battery.level * 100);
+      $('battery-value').textContent = Number.isFinite(percent) ? `${percent}%` : '--%';
+      $('battery').setAttribute('aria-label', `Akkustand ${percent} Prozent${battery.charging ? ', wird geladen' : ''}`);
+      $('battery-label').textContent = battery.charging ? 'Akku ⚡' : 'Akku';
+    }
 
-  <div class="forecast-title">Die nächsten Tage</div>
-
-  <div class="days" id="forecast">
-    <div class="day">
-      <div class="dayname">…</div>
-      <div class="symbol">–</div>
-      <div class="temps">--°</div>
-    </div>
-    <div class="day">
-      <div class="dayname">…</div>
-      <div class="symbol">–</div>
-      <div class="temps">--°</div>
-    </div>
-    <div class="day">
-      <div class="dayname">…</div>
-      <div class="symbol">–</div>
-      <div class="temps">--°</div>
-    </div>
-  </div>
-
-  <div class="status" id="status">
-    Wetterdaten von Open-Meteo
-  </div>
-
-<script type="text/javascript">
-(function () {
-
-  var weekdays = [
-    "Sonntag", "Montag", "Dienstag",
-    "Mittwoch", "Donnerstag", "Freitag", "Samstag"
-  ];
-
-  var shortdays = [
-    "So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"
-  ];
-
-  function pad(n) {
-    return n < 10 ? "0" + n : "" + n;
-  }
-
-  function updateClock() {
-    var now = new Date();
-
-    document.getElementById("clock").innerHTML =
-      pad(now.getHours()) + ":" + pad(now.getMinutes());
-
-    document.getElementById("date").innerHTML =
-      weekdays[now.getDay()] + ", " +
-      pad(now.getDate()) + "." +
-      pad(now.getMonth() + 1) + "." +
-      now.getFullYear();
-  }
-
-  updateClock();
-  window.setInterval(updateClock, 10000);
-
-  function weatherText(code) {
-    if (code === 0) return ["Sonnig", "☀"];
-    if (code === 1 || code === 2) return ["Heiter bis wolkig", "◐"];
-    if (code === 3) return ["Bewölkt", "☁"];
-    if (code === 45 || code === 48) return ["Neblig", "≋"];
-    if (code >= 51 && code <= 57) return ["Nieselregen", "☂"];
-    if (code >= 61 && code <= 67) return ["Regen", "☂"];
-    if (code >= 71 && code <= 77) return ["Schnee", "❄"];
-    if (code >= 80 && code <= 82) return ["Regenschauer", "☂"];
-    if (code === 85 || code === 86) return ["Schneeschauer", "❄"];
-    if (code >= 95 && code <= 99) return ["Gewitter", "⚡"];
-
-    return ["Wetterlage", "–"];
-  }
-
-  function loadWeather() {
-
-    var url =
-      "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=49.3069" +
-      "&longitude=8.6444" +
-      "&current=temperature_2m,weather_code" +
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
-      "&timezone=Europe%2FBerlin" +
-      "&forecast_days=4";
-
-    var xhr = new XMLHttpRequest();
-
-    xhr.open("GET", url, true);
-
-    xhr.onreadystatechange = function () {
-
-      if (xhr.readyState === 4) {
-
-        if (xhr.status >= 200 && xhr.status < 300) {
-
-          try {
-
-            var data = JSON.parse(xhr.responseText);
-
-            var current = weatherText(data.current.weather_code);
-
-            document.getElementById("temperature").innerHTML =
-              Math.round(data.current.temperature_2m) + "°";
-
-            document.getElementById("condition").innerHTML =
-              current[1] + " &nbsp; " + current[0];
-
-            var out = "";
-            var i;
-
-            for (i = 1; i < 4; i++) {
-
-              var parts = data.daily.time[i].split("-");
-
-              var d = new Date(
-                parseInt(parts[0], 10),
-                parseInt(parts[1], 10) - 1,
-                parseInt(parts[2], 10)
-              );
-
-              var desc = weatherText(data.daily.weather_code[i]);
-
-              out +=
-                '<div class="day">' +
-                '<div class="dayname">' +
-                shortdays[d.getDay()] +
-                '</div>';
-
-              out +=
-                '<div class="symbol">' +
-                desc[1] +
-                '</div>';
-
-              out +=
-                '<div class="temps">' +
-                Math.round(data.daily.temperature_2m_max[i]) +
-                '°<br><span class="muted">' +
-                Math.round(data.daily.temperature_2m_min[i]) +
-                '°</span></div></div>';
-            }
-
-            document.getElementById("forecast").innerHTML = out;
-
-            document.getElementById("status").innerHTML =
-              "Aktualisiert: " +
-              pad(new Date().getHours()) + ":" +
-              pad(new Date().getMinutes());
-
-          } catch (e) {
-
-            document.getElementById("condition").innerHTML =
-              "Wetterdaten nicht lesbar";
-
-          }
-
+    async function initBattery() {
+      try {
+        if (typeof navigator.getBattery === 'function') {
+          const battery = await navigator.getBattery();
+          showBattery(battery);
+          battery.addEventListener('levelchange', () => showBattery(battery));
+          battery.addEventListener('chargingchange', () => showBattery(battery));
+        } else if (navigator.battery && typeof navigator.battery.level === 'number') {
+          // Kompatibilität mit älteren Browser-Implementierungen.
+          showBattery(navigator.battery);
+          navigator.battery.addEventListener('levelchange', () => showBattery(navigator.battery));
+          navigator.battery.addEventListener('chargingchange', () => showBattery(navigator.battery));
         } else {
-
-          document.getElementById("condition").innerHTML =
-            "Wetterdaten nicht erreichbar";
-
-          document.getElementById("status").innerHTML =
-            "Bitte Internetverbindung prüfen";
-
+          $('battery-value').textContent = 'n/v';
+          $('battery').setAttribute('aria-label', 'Akkustand vom Kindle-Browser nicht verfügbar');
         }
+      } catch (_) {
+        $('battery-value').textContent = 'n/v';
+        $('battery').setAttribute('aria-label', 'Akkustand vom Kindle-Browser nicht verfügbar');
       }
-    };
+    }
 
-    xhr.send(null);
-  }
+    function updateClock() {
+      const now = new Date();
+      $('clock').textContent = new Intl.DateTimeFormat('de-DE', {
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(now);
+      $('date').textContent = new Intl.DateTimeFormat('de-DE', {
+        weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+      }).format(now);
+    }
 
-  loadWeather();
+    function weatherInfo(code) {
+      const base = String(code || '').replace(/_(day|night|polartwilight)$/, '');
+      if (base === 'clearsky') return ['☀', 'Klar'];
+      if (base === 'fair') return ['☀', 'Heiter'];
+      if (base === 'partlycloudy') return ['◐', 'Teilweise bewölkt'];
+      if (base === 'cloudy') return ['☁', 'Bewölkt'];
+      if (base === 'fog') return ['≋', 'Nebel'];
+      if (base.includes('thunder')) return ['⚡', 'Gewitter'];
+      if (base.includes('snow')) return ['❄', 'Schnee'];
+      if (base.includes('sleet')) return ['❄', 'Schneeregen'];
+      if (base.includes('rain') || base.includes('shower')) return ['☂', 'Regen'];
+      return ['–', 'Wetterdaten'];
+    }
 
-  window.setInterval(loadWeather, 30 * 60 * 1000);
+    function getSymbol(entry) {
+      const data = entry.data || {};
+      const period = data.next_1_hours || data.next_6_hours || data.next_12_hours;
+      return period && period.summary && period.summary.symbol_code ? period.summary.symbol_code : 'cloudy';
+    }
 
-})();
-</script>
+    async function loadWeather() {
+      try {
+        const url = `${API}?lat=${LOCATION.lat.toFixed(4)}&lon=${LOCATION.lon.toFixed(4)}`;
+        const response = await fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store' });
+        if (!response.ok) throw new Error(`Wetterdienst antwortet mit HTTP ${response.status}`);
+        const payload = await response.json();
+        const series = payload && payload.properties ? payload.properties.timeseries : null;
+        if (!Array.isArray(series) || series.length === 0) throw new Error('Keine Wetterdaten erhalten');
 
+        const now = Date.now();
+        const current = series.reduce((best, item) =>
+          Math.abs(Date.parse(item.time) - now) < Math.abs(Date.parse(best.time) - now) ? item : best
+        );
+        const details = current.data.instant.details;
+        const [icon, description] = weatherInfo(getSymbol(current));
+        const temperature = Math.round(details.air_temperature);
+        const wind = Math.round(details.wind_speed * 3.6);
+        const humidity = Math.round(details.relative_humidity);
+        $('current').textContent = `${icon}  ${description}`;
+        $('temperature').textContent = `${temperature}°`;
+        $('details').textContent = `Gefühlt ${Math.round(feelsLike(temperature, wind))}° · Luftfeuchte ${humidity}% · Wind ${wind} km/h`;
+
+        renderForecast(series);
+        $('status').textContent = `Zuletzt aktualisiert: ${new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' }).format(new Date())} · Quelle: MET Norway`;
+      } catch (error) {
+        $('details').textContent = 'Wetterdaten derzeit nicht verfügbar.';
+        $('status').textContent = 'Verbindung zum Wetterdienst fehlgeschlagen. Neuer Versuch in 15 Minuten.';
+      }
+    }
+
+    function feelsLike(temp, windKmh) {
+      if (temp <= 10 && windKmh >= 4.8) {
+        const v = Math.pow(windKmh, 0.16);
+        return 13.12 + 0.6215 * temp - 11.37 * v + 0.3965 * temp * v;
+      }
+      return temp;
+    }
+
+    function localDateKey(date) {
+      var y = date.getFullYear();
+      var m = String(date.getMonth() + 1).padStart(2, '0');
+      var d = String(date.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function renderForecast(series) {
+      var grouped = Object.create(null);
+      for (var i = 0; i < series.length; i++) {
+        var item = series[i];
+        var date = new Date(item.time);
+        if (isNaN(date.getTime()) || !item.data || !item.data.instant || !item.data.instant.details) continue;
+        var key = localDateKey(date);
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(item);
+      }
+
+      var today = localDateKey(new Date());
+      var keys = Object.keys(grouped).filter(function (key) { return key > today; }).sort().slice(0, 3);
+      var forecast = document.getElementById('forecast');
+      while (forecast.firstChild) forecast.removeChild(forecast.firstChild);
+
+      if (!keys.length) {
+        var message = document.createElement('div');
+        message.className = 'day-name';
+        message.textContent = 'Vorhersage derzeit nicht verfügbar';
+        forecast.appendChild(message);
+        return;
+      }
+
+      for (var j = 0; j < keys.length; j++) {
+        var entries = grouped[keys[j]];
+        var temps = [];
+        for (var k = 0; k < entries.length; k++) {
+          var value = Number(entries[k].data.instant.details.air_temperature);
+          if (isFinite(value)) temps.push(value);
+        }
+        if (!temps.length) continue;
+
+        var midday = entries[Math.floor(entries.length / 2)];
+        var symbol = getSymbol(midday);
+        var icon = weatherInfo(symbol)[0];
+        var dateParts = keys[j].split('-');
+        var displayDate = new Date(Number(dateParts[0]), Number(dateParts[1]) - 1, Number(dateParts[2]), 12, 0, 0);
+        var name = new Intl.DateTimeFormat('de-DE', { weekday: 'short' }).format(displayDate);
+
+        var cell = document.createElement('div');
+        cell.className = 'day';
+        var dayName = document.createElement('div');
+        dayName.className = 'day-name';
+        dayName.textContent = name;
+        var dayIcon = document.createElement('div');
+        dayIcon.className = 'day-icon';
+        dayIcon.textContent = icon;
+        var dayTemp = document.createElement('div');
+        dayTemp.className = 'day-temp';
+        dayTemp.textContent = Math.round(Math.max.apply(null, temps)) + '° / ' + Math.round(Math.min.apply(null, temps)) + '°';
+        cell.appendChild(dayName);
+        cell.appendChild(dayIcon);
+        cell.appendChild(dayTemp);
+        forecast.appendChild(cell);
+      }
+    }
+
+    updateClock();
+    window.setInterval(updateClock, 1000);
+    initBattery();
+    loadWeather();
+    window.setInterval(loadWeather, 15 * 60 * 1000);
+  </script>
 </body>
 </html>
