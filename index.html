@@ -1,31 +1,120 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Walldorf – Uhr & Wetter</title>
+
 <style>
-  html, body { margin:0; padding:0; background:#fff; color:#000; font-family:Arial, Helvetica, sans-serif; }
-  body { padding:18px 16px; }
-  .top { text-align:center; border-bottom:2px solid #000; padding:8px 0 18px; }
-  .time { font-size:64px; line-height:1.05; font-weight:bold; letter-spacing:-2px; }
-  .date { font-size:20px; margin-top:8px; }
-  .weather { text-align:center; padding:18px 0 16px; border-bottom:2px solid #000; }
-  .city { font-size:20px; font-weight:bold; }
-  .current { margin:8px 0 2px; font-size:54px; line-height:1.05; font-weight:bold; }
-  .condition { font-size:21px; margin-top:4px; }
-  .forecast-title { text-align:center; font-size:20px; font-weight:bold; margin:18px 0 12px; }
-  .days { display:table; width:100%; table-layout:fixed; }
-  .day { display:table-cell; text-align:center; vertical-align:top; border-right:1px solid #777; padding:4px 2px; }
-  .day:last-child { border-right:0; }
-  .dayname { font-size:18px; font-weight:bold; }
-  .symbol { font-size:27px; margin:8px 0; }
-  .temps { font-size:17px; line-height:1.5; }
-  .muted { color:#444; }
-  .status { text-align:center; font-size:13px; margin-top:18px; color:#444; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  body {
+    padding: 12px 10px;
+  }
+
+  .top {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    padding: 8px 0 16px;
+  }
+
+  .time {
+    font-size: 78px;
+    line-height: 1.05;
+    font-weight: bold;
+    letter-spacing: -2px;
+  }
+
+  .date {
+    font-size: 25px;
+    margin-top: 8px;
+  }
+
+  .weather {
+    text-align: center;
+    padding: 16px 0 14px;
+    border-bottom: 2px solid #000;
+  }
+
+  .city {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .current {
+    margin: 8px 0 2px;
+    font-size: 68px;
+    line-height: 1.05;
+    font-weight: bold;
+  }
+
+  .condition {
+    font-size: 24px;
+    margin-top: 4px;
+  }
+
+  .forecast-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 16px 0 10px;
+  }
+
+  .days {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .day {
+    display: table-cell;
+    text-align: center;
+    vertical-align: top;
+    border-right: 1px solid #777;
+    padding: 4px 2px;
+  }
+
+  .day:last-child {
+    border-right: 0;
+  }
+
+  .dayname {
+    font-size: 21px;
+    font-weight: bold;
+  }
+
+  .symbol {
+    font-size: 34px;
+    margin: 8px 0;
+  }
+
+  .temps {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .muted {
+    color: #444;
+  }
+
+  .status {
+    text-align: center;
+    font-size: 15px;
+    margin-top: 16px;
+    color: #444;
+  }
 </style>
 </head>
+
 <body>
+
   <div class="top">
     <div class="time" id="clock">--:--</div>
     <div class="date" id="date">Lade Datum …</div>
@@ -34,28 +123,64 @@
   <div class="weather">
     <div class="city">Wetter in Walldorf</div>
     <div class="current" id="temperature">--°</div>
-    <div class="condition" id="condition">Wetter wird geladen …</div>
+    <div class="condition" id="condition">
+      Wetter wird geladen …
+    </div>
   </div>
 
   <div class="forecast-title">Die nächsten Tage</div>
+
   <div class="days" id="forecast">
-    <div class="day"><div class="dayname">…</div><div class="symbol">–</div><div class="temps">--°</div></div>
-    <div class="day"><div class="dayname">…</div><div class="symbol">–</div><div class="temps">--°</div></div>
-    <div class="day"><div class="dayname">…</div><div class="symbol">–</div><div class="temps">--°</div></div>
+    <div class="day">
+      <div class="dayname">…</div>
+      <div class="symbol">–</div>
+      <div class="temps">--°</div>
+    </div>
+    <div class="day">
+      <div class="dayname">…</div>
+      <div class="symbol">–</div>
+      <div class="temps">--°</div>
+    </div>
+    <div class="day">
+      <div class="dayname">…</div>
+      <div class="symbol">–</div>
+      <div class="temps">--°</div>
+    </div>
   </div>
-  <div class="status" id="status">Wetterdaten von Open-Meteo</div>
+
+  <div class="status" id="status">
+    Wetterdaten von Open-Meteo
+  </div>
 
 <script type="text/javascript">
 (function () {
-  var weekdays = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
-  var shortdays = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 
-  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var weekdays = [
+    "Sonntag", "Montag", "Dienstag",
+    "Mittwoch", "Donnerstag", "Freitag", "Samstag"
+  ];
+
+  var shortdays = [
+    "So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"
+  ];
+
+  function pad(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
   function updateClock() {
     var now = new Date();
-    document.getElementById("clock").innerHTML = pad(now.getHours()) + ":" + pad(now.getMinutes());
-    document.getElementById("date").innerHTML = weekdays[now.getDay()] + ", " + pad(now.getDate()) + "." + pad(now.getMonth()+1) + "." + now.getFullYear();
+
+    document.getElementById("clock").innerHTML =
+      pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+    document.getElementById("date").innerHTML =
+      weekdays[now.getDay()] + ", " +
+      pad(now.getDate()) + "." +
+      pad(now.getMonth() + 1) + "." +
+      now.getFullYear();
   }
+
   updateClock();
   window.setInterval(updateClock, 10000);
 
@@ -64,54 +189,118 @@
     if (code === 1 || code === 2) return ["Heiter bis wolkig", "◐"];
     if (code === 3) return ["Bewölkt", "☁"];
     if (code === 45 || code === 48) return ["Neblig", "≋"];
-    if (code === 51 || code === 53 || code === 55 || code === 56 || code === 57) return ["Nieselregen", "☂"];
-    if (code === 61 || code === 63 || code === 65 || code === 66 || code === 67) return ["Regen", "☂"];
-    if (code === 71 || code === 73 || code === 75 || code === 77) return ["Schnee", "❄"];
-    if (code === 80 || code === 81 || code === 82) return ["Regenschauer", "☂"];
+    if (code >= 51 && code <= 57) return ["Nieselregen", "☂"];
+    if (code >= 61 && code <= 67) return ["Regen", "☂"];
+    if (code >= 71 && code <= 77) return ["Schnee", "❄"];
+    if (code >= 80 && code <= 82) return ["Regenschauer", "☂"];
     if (code === 85 || code === 86) return ["Schneeschauer", "❄"];
-    if (code === 95 || code === 96 || code === 99) return ["Gewitter", "⚡"];
+    if (code >= 95 && code <= 99) return ["Gewitter", "⚡"];
+
     return ["Wetterlage", "–"];
   }
 
   function loadWeather() {
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=49.3069&longitude=8.6444&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=4";
+
+    var url =
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=49.3069" +
+      "&longitude=8.6444" +
+      "&current=temperature_2m,weather_code" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
+      "&timezone=Europe%2FBerlin" +
+      "&forecast_days=4";
+
     var xhr = new XMLHttpRequest();
+
     xhr.open("GET", url, true);
+
     xhr.onreadystatechange = function () {
+
       if (xhr.readyState === 4) {
+
         if (xhr.status >= 200 && xhr.status < 300) {
+
           try {
+
             var data = JSON.parse(xhr.responseText);
+
             var current = weatherText(data.current.weather_code);
-            document.getElementById("temperature").innerHTML = Math.round(data.current.temperature_2m) + "°";
-            document.getElementById("condition").innerHTML = current[1] + " &nbsp; " + current[0];
+
+            document.getElementById("temperature").innerHTML =
+              Math.round(data.current.temperature_2m) + "°";
+
+            document.getElementById("condition").innerHTML =
+              current[1] + " &nbsp; " + current[0];
 
             var out = "";
             var i;
+
             for (i = 1; i < 4; i++) {
+
               var parts = data.daily.time[i].split("-");
-              var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+
+              var d = new Date(
+                parseInt(parts[0], 10),
+                parseInt(parts[1], 10) - 1,
+                parseInt(parts[2], 10)
+              );
+
               var desc = weatherText(data.daily.weather_code[i]);
-              out += '<div class="day"><div class="dayname">' + shortdays[d.getDay()] + '</div>';
-              out += '<div class="symbol">' + desc[1] + '</div>';
-              out += '<div class="temps">' + Math.round(data.daily.temperature_2m_max[i]) + '°<br><span class="muted">' + Math.round(data.daily.temperature_2m_min[i]) + '°</span></div></div>';
+
+              out +=
+                '<div class="day">' +
+                '<div class="dayname">' +
+                shortdays[d.getDay()] +
+                '</div>';
+
+              out +=
+                '<div class="symbol">' +
+                desc[1] +
+                '</div>';
+
+              out +=
+                '<div class="temps">' +
+                Math.round(data.daily.temperature_2m_max[i]) +
+                '°<br><span class="muted">' +
+                Math.round(data.daily.temperature_2m_min[i]) +
+                '°</span></div></div>';
             }
+
             document.getElementById("forecast").innerHTML = out;
-            document.getElementById("status").innerHTML = "Aktualisiert: " + pad(new Date().getHours()) + ":" + pad(new Date().getMinutes());
+
+            document.getElementById("status").innerHTML =
+              "Aktualisiert: " +
+              pad(new Date().getHours()) + ":" +
+              pad(new Date().getMinutes());
+
           } catch (e) {
-            document.getElementById("condition").innerHTML = "Wetterdaten nicht lesbar";
+
+            document.getElementById("condition").innerHTML =
+              "Wetterdaten nicht lesbar";
+
           }
+
         } else {
-          document.getElementById("condition").innerHTML = "Wetterdaten nicht erreichbar";
-          document.getElementById("status").innerHTML = "Bitte Internetverbindung prüfen";
+
+          document.getElementById("condition").innerHTML =
+            "Wetterdaten nicht erreichbar";
+
+          document.getElementById("status").innerHTML =
+            "Bitte Internetverbindung prüfen";
+
         }
       }
     };
+
     xhr.send(null);
   }
+
   loadWeather();
+
   window.setInterval(loadWeather, 30 * 60 * 1000);
+
 })();
 </script>
+
 </body>
 </html>
