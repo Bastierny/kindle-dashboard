@@ -1,4 +1,3 @@
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -12,8 +11,15 @@ export default {
       api.search = new URLSearchParams({
         latitude: "49.3069",
         longitude: "8.6444",
-        current: "temperature_2m,weather_code",
-        daily: "weather_code,temperature_2m_max,temperature_2m_min",
+
+        // Aktuelle Wetterdaten
+        current:
+          "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
+
+        // Wettervorhersage für die nächsten Tage
+        daily:
+          "weather_code,temperature_2m_max,temperature_2m_min",
+
         timezone: "Europe/Berlin",
         forecast_days: "4"
       });
@@ -24,12 +30,17 @@ export default {
         if (!response.ok) {
           return new Response(
             "Open-Meteo Fehler: HTTP " + response.status,
-            { status: 502 }
+            {
+              status: 502,
+              headers: {
+                "Content-Type": "text/plain; charset=utf-8"
+              }
+            }
           );
         }
 
         return new Response(response.body, {
-          status: response.status,
+          status: 200,
           headers: {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "public, max-age=900"
@@ -38,8 +49,13 @@ export default {
 
       } catch (error) {
         return new Response(
-          "Fehler: " + error.message,
-          { status: 502 }
+          "Wetter-Proxy Fehler: " + error.message,
+          {
+            status: 502,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
+          }
         );
       }
     }
