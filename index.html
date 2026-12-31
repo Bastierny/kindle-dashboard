@@ -40,7 +40,7 @@ main {
 
 #date {
   margin-top: 10px;
-  color: #444444;
+  color: #000000;
   font-size: 25px;
   font-weight: 400;
 }
@@ -49,7 +49,7 @@ main {
   width: 92%;
   height: 2px;
   margin: 24px auto;
-  background: #777777;
+  background: #000000;
 }
 
 #current {
@@ -78,7 +78,7 @@ main {
 
 #details {
   margin-top: 10px;
-  color: #444444;
+  color: #000000;
   font-size: 22px;
   line-height: 1.4;
 }
@@ -94,7 +94,7 @@ main {
   display: table-cell;
   width: 33.3%;
   padding: 8px 2px;
-  border-left: 1px solid #BBBBBB;
+  border-left: 1px solid #000000;
   vertical-align: top;
 }
 
@@ -103,8 +103,8 @@ main {
 }
 
 .day-name {
-  color: #444444;
-  font-size: 30px;
+  color: #000000;
+  font-size: 40px;
   font-weight: 700;
 }
 
@@ -122,8 +122,8 @@ main {
 }
 
 .day-temp {
-  color: #444444;
-  font-size: 27px;
+  color: #000000;
+  font-size: 36px;
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
@@ -131,7 +131,7 @@ main {
 
 #status {
   margin-top: 24px;
-  color: #777777;
+  color: #000000;
   font-size: 12px;
 }
 
@@ -146,11 +146,11 @@ main {
   }
 
   .day-name {
-    font-size: 27px;
+    font-size: 34px;
   }
 
   .day-temp {
-    font-size: 23px;
+    font-size: 30px;
   }
 }
 </style>
@@ -235,7 +235,7 @@ main {
 
   var sun =
     '<circle cx="60" cy="43" r="20"/>' +
-    '<g stroke="#444444" stroke-width="5" stroke-linecap="round" fill="none">' +
+    '<g stroke="#000000" stroke-width="5" stroke-linecap="round" fill="none">' +
     '<path d="M60 7 V15 M60 71 V79 M24 43 H32 M88 43 H96 ' +
     'M35 18 L41 24 M79 62 L85 68 M85 18 L79 24 M41 62 L35 68"/>' +
     '</g>';
@@ -253,14 +253,14 @@ main {
     '<path d="M88 83 C88 75 96 65 96 65 C96 65 104 75 104 83 C104 89 100 93 96 93Z"/>';
 
   var snowflake =
-    '<g stroke="#444444" stroke-width="4" stroke-linecap="round" fill="none">' +
+    '<g stroke="#000000" stroke-width="4" stroke-linecap="round" fill="none">' +
     '<path d="M60 57 V91 M45 66 L75 83 M75 66 L45 83"/>' +
     '<path d="M60 57 L54 64 M60 57 L66 64 M60 91 L54 84 M60 91 L66 84"/>' +
     '<path d="M45 66 L46 75 M45 66 L54 68 M75 66 L74 75 M75 66 L66 68"/>' +
     '</g>';
 
   var smallSnow =
-    '<g stroke="#444444" stroke-width="3" stroke-linecap="round" fill="none">' +
+    '<g stroke="#000000" stroke-width="3" stroke-linecap="round" fill="none">' +
     '<path d="M35 69 V87 M27 74 L43 82 M43 74 L27 82"/>' +
     '<path d="M82 69 V87 M74 74 L90 82 M90 74 L74 82"/>' +
     '</g>';
@@ -269,7 +269,7 @@ main {
     '<path d="M58 48 L43 75 H59 L51 98 L82 64 H64 L75 48 Z"/>';
 
   var windLines =
-    '<g stroke="#444444" stroke-width="5" stroke-linecap="round" fill="none">' +
+    '<g stroke="#000000" stroke-width="5" stroke-linecap="round" fill="none">' +
     '<path d="M12 43 H83 C101 43 101 23 87 23 C80 23 77 29 77 32"/>' +
     '<path d="M12 58 H102"/>' +
     '<path d="M12 74 H77 C94 74 94 91 81 91 C75 91 72 87 72 84"/>' +
@@ -278,7 +278,7 @@ main {
   function svg(body) {
     return '<svg xmlns="http://www.w3.org/2000/svg" ' +
       'viewBox="0 0 120 105" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      '<g fill="#444444" stroke="#444444" stroke-linejoin="round">' +
+      '<g fill="#000000" stroke="#000000" stroke-linejoin="round">' +
       body + '</g></svg>';
   }
 
@@ -287,7 +287,7 @@ main {
     partly: svg(sun + cloud),
     cloud: svg(cloud),
     fog: svg(cloud +
-      '<g stroke="#444444" stroke-width="5" stroke-linecap="round" fill="none">' +
+      '<g stroke="#000000" stroke-width="5" stroke-linecap="round" fill="none">' +
       '<path d="M25 80 H95 M35 93 H85"/></g>'),
     drizzle: svg(cloud + drops),
     rain: svg(cloud + drops),
@@ -303,7 +303,7 @@ main {
       'C79 98 37 91 26 65 C13 36 41 7 76 12Z"/>'
     ),
     haze: svg(sun +
-      '<g stroke="#444444" stroke-width="5" stroke-linecap="round" fill="none">' +
+      '<g stroke="#000000" stroke-width="5" stroke-linecap="round" fill="none">' +
       '<path d="M30 78 H95 M40 91 H90"/></g>'),
     rainsnow: svg(cloud + snowflake + drops)
   };
