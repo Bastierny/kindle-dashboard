@@ -85,13 +85,6 @@ main {
   white-space: nowrap;
 }
 
-#details {
-  margin-top: 10px;
-  color: #000000;
-  font-size: 22px;
-  line-height: 1.4;
-}
-
 #forecast {
   display: table;
   width: 100%;
@@ -180,7 +173,6 @@ main {
   <div id="current-icon">–</div>
   <div id="temperature">--°</div>
   <div id="today-range">↑ --° &nbsp; ↓ --°</div>
-  <div id="details">Bitte warten …</div>
 
   <div class="rule"></div>
 
@@ -392,9 +384,8 @@ main {
       if (xhr.readyState !== 4) return;
 
       if (xhr.status < 200 || xhr.status >= 300) {
-        byId('details').textContent =
-          'Cloudflare antwortet nicht (HTTP ' + xhr.status + ').';
-        byId('status').textContent = 'Wetterabruf fehlgeschlagen.';
+        byId('status').textContent =
+          'Wetterabruf fehlgeschlagen (HTTP ' + xhr.status + ').';
         return;
       }
 
@@ -425,11 +416,6 @@ main {
           Math.round(Number(payload.daily.temperature_2m_min[0])) +
           '°';
 
-        byId('details').textContent =
-          'Wind ' + Math.round(Number(c.wind_speed_10m)) +
-          ' km/h · Luftfeuchte ' +
-          Math.round(Number(c.relative_humidity_2m)) + '%';
-
         renderForecast(payload);
 
         var updated = new Date();
@@ -438,23 +424,19 @@ main {
           pad(updated.getMinutes()) + ' · Quelle: Cloudflare';
 
       } catch (e) {
-        byId('details').textContent =
-          'Wetterantwort konnte nicht gelesen werden.';
         byId('status').textContent =
           'Fehler beim Verarbeiten der Wetterdaten.';
       }
     };
 
     xhr.onerror = function () {
-      byId('details').textContent =
+      byId('status').textContent =
         'Verbindung zu Cloudflare fehlgeschlagen.';
-      byId('status').textContent = 'Bitte Internetverbindung prüfen.';
     };
 
     xhr.ontimeout = function () {
-      byId('details').textContent =
-        'Cloudflare antwortet zu langsam.';
-      byId('status').textContent = 'Wetterabruf abgebrochen.';
+      byId('status').textContent =
+        'Wetterabruf abgebrochen.';
     };
 
     xhr.timeout = 20000;
